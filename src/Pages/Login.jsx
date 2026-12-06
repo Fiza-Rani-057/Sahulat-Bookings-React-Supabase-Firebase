@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import supabase from "./supabase";
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -8,8 +9,8 @@ export default function AuthModal({
   onClose,
   onAuthSuccess,
 }) {
-  const [mode, setMode] = useState(initialTab); // "login" | "signup"
-  const [role, setRole] = useState("customer"); // "customer" | "provider"
+  const [mode, setMode] = useState(initialTab); 
+  const [role, setRole] = useState("customer"); 
 
   const [formData, setFormData] = useState({
     fullName: "",
@@ -21,6 +22,7 @@ export default function AuthModal({
 
   const [errors, setErrors] = useState({});
   const [statusMessage, setStatusMessage] = useState("");
+  const [submitting, setSubmitting] = useState(false);
 
   useEffect(() => {
     setMode(initialTab);
@@ -33,8 +35,8 @@ export default function AuthModal({
   const handleChange = (e) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
-    if (errors[name]) {
-      setErrors((prev) => ({ ...prev, [name]: "" }));
+    if (errors[name] || errors.form) {
+      setErrors((prev) => ({ ...prev, [name]: "", form: "" }));
     }
     if (statusMessage) {
       setStatusMessage("");
@@ -83,31 +85,87 @@ export default function AuthModal({
     return Object.keys(nextErrors).length === 0;
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!validateForm()) return;
+    if (!validateForm() || submitting) return;
 
-    const userPayload = {
-      name:
-        mode === "signup"
-          ? formData.fullName.trim()
-          : formData.email.split("@")[0],
-      email: formData.email.trim(),
-      phone: formData.phone.trim() || undefined,
-      role: mode === "signup" ? role : "customer",
-      authMode: mode,
-    };
+    setSubmitting(true);
+    setStatusMessage("");
+    setErrors((prev) => ({ ...prev, form: "" }));
 
-    setStatusMessage(
-      mode === "login"
-        ? "Logged in successfully! Redirecting..."
-        : "Account created successfully! Redirecting..."
-    );
+    const cleanEmail = formData.email.trim().toLowerCase();
 
-    if (onAuthSuccess) {
-      onAuthSuccess(userPayload);
+    if (mode === "login") {
+      const { data, error } = await supabase.auth.signInWithPassword({
+        email: cleanEmail,
+        password: formData.password,
+      });
+
+      setSubmitting(false);
+
+      if (error) {
+        setErrors({ form: error.message });
+        return;
+      }
+
+      setStatusMessage("Logged in successfully! Redirecting...");
+      setFormData({
+        fullName: "",
+        email: "",
+        phone: "",
+        password: "",
+        confirmPassword: "",
+      });
+
+      if (onAuthSuccess) {
+        await onAuthSuccess(data.user);
+      }
+      return;
     }
 
+    // Sign Up flow
+    const { data, error } = await supabase.auth.signUp({
+      email: cleanEmail,
+      password: formData.password,
+      options: {
+        data: {
+          full_name: formData.fullName.trim(),
+          phone: formData.phone.trim(),
+          role,
+        },
+      },
+    });
+
+    if (error) {
+      setSubmitting(false);
+      setErrors({ form: error.message });
+      return;
+    }
+
+    const createdUser = data?.user;
+
+    if (createdUser && data?.session) {
+      const { error: profileError } = await supabase.from("profiles").upsert(
+        {
+          id: createdUser.id,
+          email: cleanEmail,
+          full_name: formData.fullName.trim(),
+          phone: formData.phone.trim(),
+          role,
+        },
+        { onConflict: "id" }
+      );
+
+      if (profileError) {
+        setSubmitting(false);
+        setErrors({
+          form: `Account created, but profile setup failed: ${profileError.message}`,
+        });
+        return;
+      }
+    }
+
+    setSubmitting(false);
     setFormData({
       fullName: "",
       email: "",
@@ -115,6 +173,18 @@ export default function AuthModal({
       password: "",
       confirmPassword: "",
     });
+
+    if (!data?.session) {
+      setStatusMessage(
+        "Account created! Check your email to confirm your address, then log in."
+      );
+      return;
+    }
+
+    setStatusMessage("Account created successfully! Redirecting...");
+    if (onAuthSuccess) {
+      await onAuthSuccess(createdUser);
+    }
   };
 
   const switchMode = (nextMode) => {
@@ -183,6 +253,12 @@ export default function AuthModal({
               Sign Up
             </button>
           </div>
+
+          {errors.form && (
+            <div className="mb-4 px-4 py-2.5 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-semibold">
+              {errors.form}
+            </div>
+          )}
 
           {statusMessage && (
             <div className="mb-4 px-4 py-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold">
@@ -373,9 +449,16 @@ export default function AuthModal({
             {/* Submit Button */}
             <button
               type="submit"
-              className="w-full mt-2 bg-[#E3A750] hover:bg-[#d6983f] text-[#002F45] font-extrabold text-sm py-3 rounded-full shadow-sm transition cursor-pointer"
+              disabled={submitting}
+              className="w-full mt-2 bg-[#E3A750] hover:bg-[#d6983f] disabled:opacity-50 text-[#002F45] font-extrabold text-sm py-3 rounded-full shadow-sm transition cursor-pointer"
             >
-              {mode === "login" ? "Login to Sahulat" : "Create Account"}
+              {submitting
+                ? mode === "login"
+                  ? "Logging in..."
+                  : "Creating Account..."
+                : mode === "login"
+                ? "Login to Sahulat"
+                : "Create Account"}
             </button>
           </form>
 
