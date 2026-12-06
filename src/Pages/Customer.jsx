@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useMemo } from "react";
+import React, { useEffect, useState, useMemo, useCallback } from "react";
 import supabase from "./supabse";
 
 const STATUS_BADGE = {
@@ -20,7 +20,9 @@ export default function CustomerDashboard({ profile, onBackHome, onLogout }) {
   const [submitting, setSubmitting] = useState(false);
   const [feedback, setFeedback] = useState("");
 
-  const fetchProviders = async () => {
+  const customerId = profile?.id;
+
+  const fetchProviders = useCallback(async () => {
     const { data, error } = await supabase
       .from("provider_profiles")
       .select("*, profiles(full_name, city)")
@@ -29,31 +31,40 @@ export default function CustomerDashboard({ profile, onBackHome, onLogout }) {
     if (!error && data) {
       setProviders(data);
     }
-  };
+  }, []);
 
-  const fetchBookings = async () => {
+  const fetchBookings = useCallback(async () => {
+    if (!customerId) return;
+
     const { data, error } = await supabase
       .from("bookings")
       .select("*, provider_profiles(service_category, price_range, profiles(full_name))")
-      .eq("customer_id", profile.id)
+      .eq("customer_id", customerId)
       .order("created_at", { ascending: false });
 
-    if (!error && data) setBookings(data);
-  };
+    if (!error && data) {
+      setBookings(data);
+    }
+  }, [customerId]);
 
   useEffect(() => {
     fetchProviders();
+  }, [fetchProviders]);
+
+  useEffect(() => {
+    if (!customerId) return;
+
     fetchBookings();
 
     const channel = supabase
-      .channel("customer-bookings-rt")
+      .channel(`customer-bookings-rt-${customerId}`)
       .on(
         "postgres_changes",
         {
           event: "*",
           schema: "public",
           table: "bookings",
-          filter: `customer_id=eq.${profile.id}`,
+          filter: `customer_id=eq.${customerId}`,
         },
         () => {
           fetchBookings();
@@ -64,7 +75,7 @@ export default function CustomerDashboard({ profile, onBackHome, onLogout }) {
     return () => {
       supabase.removeChannel(channel);
     };
-  }, [profile.id]);
+  }, [customerId, fetchBookings]);
 
   const filteredProviders = useMemo(() => {
     return providers.filter((p) => {
@@ -92,6 +103,11 @@ export default function CustomerDashboard({ profile, onBackHome, onLogout }) {
 
   const handleBookService = async (e) => {
     e.preventDefault();
+    if (!customerId) {
+      setFeedback("Profile session not ready. Please sign in again.");
+      return;
+    }
+
     const chosen = filteredProviders.find((p) => p.id === selectedProviderId);
     if (!chosen) return;
 
@@ -101,10 +117,10 @@ export default function CustomerDashboard({ profile, onBackHome, onLogout }) {
     const { data, error } = await supabase
       .from("bookings")
       .insert({
-        customer_id: profile.id,
+        customer_id: customerId,
         provider_id: chosen.id,
         service_category: chosen.service_category,
-        area: areaFilter.trim() || chosen.areas?.[0] || profile.city || "Karachi",
+        area: areaFilter.trim() || chosen.areas?.[0] || profile?.city || "Karachi",
         scheduled_slot: slot,
         notes: notes.trim() || null,
         status: "Pending",
@@ -131,6 +147,14 @@ export default function CustomerDashboard({ profile, onBackHome, onLogout }) {
       .eq("id", bookingId);
     fetchBookings();
   };
+
+  if (!customerId) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-[#F8FAFC] text-[#002F45] font-bold">
+        Loading customer profile...
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-[#F8FAFC] text-[#002F45]">
@@ -164,7 +188,7 @@ export default function CustomerDashboard({ profile, onBackHome, onLogout }) {
       <main className="max-w-7xl mx-auto px-6 py-8 space-y-8">
         <div>
           <h1 className="text-2xl sm:text-3xl font-extrabold">
-            Welcome, {profile.full_name}
+            Welcome, {profile?.full_name || "Customer"}
           </h1>
           <p className="text-sm text-[#002F45]/70">
             Browse approved providers, pick a time slot, and track live booking updates.
