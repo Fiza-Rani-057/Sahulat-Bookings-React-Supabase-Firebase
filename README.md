@@ -1,16 +1,80 @@
-# React + Vite
+# Sahulat – Home Services Booking Platform
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+**Sahulat** is a web-based home services booking platform that connects customers with professional service providers. Customers can easily book home services, while service providers can manage their jobs and administrators can manage the platform.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+### Customer
+- User registration and login
+- Browse available services
+- Book home services
+- Track booking status
+- View booking history
 
-## React Compiler
+### Service Provider
+- Provider registration and profile management
+- Submit profile for admin approval
+- Receive booking requests
+- Accept or reject jobs
+- Mark jobs as completed
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### Admin
+- Admin dashboard
+- Approve or reject service providers
+- Manage customers and providers
+- Manage services and bookings
 
-## Expanding the ESLint configuration
+## Technologies Used
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- React.js
+- Vite
+- Tailwind CSS
+- Supabase Authentication
+- Supabase PostgreSQL Database
+- Supabase Row Level Security (RLS)
+- Supabase Realtime
+- Supabase Storage
+
+## Database Security
+
+Sahulat uses Supabase Row Level Security (RLS) to protect user data and enforce role-based permissions at the database level.
+
+## Installation
+
+1. Clone the repository:
+
+   ```bash
+   git clone YOUR_REPOSITORY_URL
+   ```
+
+2. Navigate to the project folder:
+
+   ```bash
+   cd sahulat
+   ```
+
+3. Install dependencies:
+
+   ```bash
+   npm install
+   ```
+
+4. Configure your Supabase environment variables.
+
+5. Start the development server:
+
+   ```bash
+   npm run dev
+   ```
+
+## Project Status
+
+Currently under development.
+
+## Author
+
+**Your Name**
+
+## License
+
+This project is developed for educational purposes.
