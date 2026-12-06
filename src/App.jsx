@@ -1,14 +1,14 @@
 import React, { useState } from "react";
-// import { AuthProvider, useAuth } from "./context/AuthContext";
+import { AuthProvider, useAuth } from "./Context/AuthContext";
 import Main from "./Pages/SahulatLanding";
 import AuthModal from "./Pages/Login";
 import CustomerDashboard from "./Pages/Customer.jsx"; 
-// import ProviderDashboard from "./Pages/ProviderDashboard";
-// import AdminDashboard from "./Pages/AdminDashboard";
+import ProviderDashboard from "./Pages/Provider.jsx";
+import AdminDashboard from "./Pages/Admin.jsx";
 
 function SahulatRouter() {
   const { user, profile, role, loading, refreshProfile, signOut } = useAuth();
-  const [page, setPage] = useState("landing"); // "landing" | "signup"
+  const [page, setPage] = useState("landing"); // "landing" | "signup" | "dashboard"
 
   const openSignUp = () => {
     setPage("signup");
