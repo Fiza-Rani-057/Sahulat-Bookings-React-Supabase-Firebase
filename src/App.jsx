@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import { AuthProvider, useAuth } from "./Context/AuthContext";
 import Main from "./Pages/SahulatLanding";
 import AuthModal from "./Pages/Login";
-import CustomerDashboard from "./Pages/Customer.jsx"; 
+import CustomerDashboard from "./Pages/Customer.jsx";
 import ProviderDashboard from "./Pages/Provider.jsx";
 import AdminDashboard from "./Pages/Admin.jsx";
 
@@ -33,22 +33,38 @@ function SahulatRouter() {
     );
   }
 
-  // Logged-in user ko uske role ke dashboard par bhejo (jab tak "Landing Page" na dabaya ho)
-  if (user && profile && page !== "landing") {
-    if (role === "admin") {
+  const activeProfile =
+    profile ||
+    (user
+      ? {
+          id: user.id,
+          email: user.email,
+          full_name:
+            user.user_metadata?.full_name ||
+            user.email?.split("@")[0] ||
+            "Sahulat User",
+          role: role || user.user_metadata?.role || "customer",
+        }
+      : null);
+
+  const activeRole = role || activeProfile?.role || "customer";
+
+  // Sirf tab dashboard dikhao jab page === "dashboard" ho aur user active ho
+  if (user && activeProfile && page === "dashboard") {
+    if (activeRole === "admin") {
       return (
         <AdminDashboard
-          profile={profile}
+          profile={activeProfile}
           onBackHome={backToLanding}
           onLogout={handleLogout}
         />
       );
     }
 
-    if (role === "provider") {
+    if (activeRole === "provider") {
       return (
         <ProviderDashboard
-          profile={profile}
+          profile={activeProfile}
           onBackHome={backToLanding}
           onLogout={handleLogout}
         />
@@ -57,16 +73,15 @@ function SahulatRouter() {
 
     return (
       <CustomerDashboard
-        profile={profile}
+        profile={activeProfile}
         onBackHome={backToLanding}
         onLogout={handleLogout}
       />
     );
   }
 
-  // Agar user pehle se logged in hai aur "Landing Page" se dobara "Book now" dabaye
   const handleBookClick = () => {
-    if (user && profile) {
+    if (user && activeProfile) {
       setPage("dashboard");
       window.scrollTo({ top: 0, behavior: "smooth" });
       return;
@@ -78,7 +93,7 @@ function SahulatRouter() {
     return (
       <AuthModal
         initialTab="signup"
-        onBackHome={backToLanding}
+        onClose={backToLanding}
         onAuthSuccess={async () => {
           await refreshProfile();
           setPage("dashboard");
@@ -98,4 +113,3 @@ export default function App() {
     </AuthProvider>
   );
 }
-
