@@ -9,7 +9,11 @@ export default function Navbar({ onBookClick }) {
           Sahulat
         </a>
 
-        <nav className="hidden md:flex items-center gap-8 text-sm font-semibold text-[#002F45]">
+        <nav className="hidden md:flex items-center gap-8 text-sm 
+        font-semibold text-[#002F45]">
+            <a href="#" className="hover:opacity-75 transition">
+               Home
+          </a>
           <a href="#about" className="hover:opacity-75 transition">
             About
           </a>
