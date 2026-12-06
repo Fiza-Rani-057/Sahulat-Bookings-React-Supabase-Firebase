@@ -1,5 +1,5 @@
 import React, { useEffect, useState, useMemo } from "react";
-import supabase from "./supabase";
+import supabase from "./supabse";
 
 const STATUS_BADGE = {
   Pending: "bg-amber-100 text-amber-800",

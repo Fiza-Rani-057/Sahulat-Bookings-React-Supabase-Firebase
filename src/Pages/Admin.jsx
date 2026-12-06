@@ -1,5 +1,5 @@
 import React, { useEffect, useState, useCallback } from "react";
-import supabase from "./supabase";
+import supabase from "./supabse";
 const APPROVAL_BADGE = {
   pending: "bg-amber-100 text-amber-800",
   approved: "bg-emerald-100 text-emerald-800",
