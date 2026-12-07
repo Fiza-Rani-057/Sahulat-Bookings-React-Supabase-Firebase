@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from "react";
 import supabase from "./supabse";
-
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export default function AuthModal({
@@ -9,8 +8,8 @@ export default function AuthModal({
   onClose,
   onAuthSuccess,
 }) {
-  const [mode, setMode] = useState(initialTab); 
-  const [role, setRole] = useState("customer"); 
+  const [mode, setMode] = useState(initialTab);
+  const [role, setRole] = useState("customer");
 
   const [formData, setFormData] = useState({
     fullName: "",
@@ -195,6 +194,7 @@ export default function AuthModal({
 
   return (
     <div
+      style={{ fontFamily: "'Montserrat', sans-serif" }}
       className="fixed inset-0 z-50 flex items-center justify-center bg-[#002F45]/70 backdrop-blur-xs p-4"
       role="dialog"
       aria-modal="true"
@@ -204,14 +204,22 @@ export default function AuthModal({
         {/* Top Header */}
         <div className="bg-[#BCD4CC] px-6 py-5 flex items-center justify-between border-b border-[#002F45]/10">
           <div>
-            <p className="text-[11px] font-bold uppercase tracking-widest text-[#002F45]/70">
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#002F45]/75">
               SAHULAT ACCOUNT
             </p>
             <h2
               id="auth-modal-title"
-              className="text-xl font-extrabold text-[#002F45]"
+              className="text-[22px] font-extrabold tracking-[0.02em] uppercase text-[#002F45] mt-0.5"
             >
-              {mode === "login" ? "Welcome Back" : "Create Your Account"}
+              {mode === "login" ? (
+                <>
+                  Welcome <span className="font-medium">Back</span>
+                </>
+              ) : (
+                <>
+                  Create <span className="font-medium">Account</span>
+                </>
+              )}
             </h2>
           </div>
 
@@ -220,7 +228,7 @@ export default function AuthModal({
               type="button"
               onClick={onClose}
               aria-label="Close modal"
-              className="w-8 h-8 rounded-full bg-white/80 hover:bg-white text-[#002F45] font-bold flex items-center justify-center transition cursor-pointer"
+              className="w-8 h-8 rounded-full bg-white/85 hover:bg-white text-[#002F45] font-bold flex items-center justify-center transition cursor-pointer"
             >
               ✕
             </button>
@@ -233,10 +241,10 @@ export default function AuthModal({
             <button
               type="button"
               onClick={() => switchMode("login")}
-              className={`py-2 rounded-full text-sm font-bold transition cursor-pointer ${
+              className={`py-2.5 rounded-full text-[13px] sm:text-[14px] font-bold tracking-[0.03em] transition cursor-pointer ${
                 mode === "login"
                   ? "bg-[#002F45] text-white shadow-xs"
-                  : "text-[#002F45]/70 hover:text-[#002F45]"
+                  : "text-[#002F45]/75 hover:text-[#002F45]"
               }`}
             >
               Login
@@ -244,10 +252,10 @@ export default function AuthModal({
             <button
               type="button"
               onClick={() => switchMode("signup")}
-              className={`py-2 rounded-full text-sm font-bold transition cursor-pointer ${
+              className={`py-2.5 rounded-full text-[13px] sm:text-[14px] font-bold tracking-[0.03em] transition cursor-pointer ${
                 mode === "signup"
                   ? "bg-[#002F45] text-white shadow-xs"
-                  : "text-[#002F45]/70 hover:text-[#002F45]"
+                  : "text-[#002F45]/75 hover:text-[#002F45]"
               }`}
             >
               Sign Up
@@ -255,13 +263,13 @@ export default function AuthModal({
           </div>
 
           {errors.form && (
-            <div className="mb-4 px-4 py-2.5 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-semibold">
+            <div className="mb-4 px-4 py-2.5 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs sm:text-[13px] font-semibold">
               {errors.form}
             </div>
           )}
 
           {statusMessage && (
-            <div className="mb-4 px-4 py-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold">
+            <div className="mb-4 px-4 py-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs sm:text-[13px] font-semibold">
               {statusMessage}
             </div>
           )}
@@ -270,28 +278,28 @@ export default function AuthModal({
             {/* Role Selector on Sign Up */}
             {mode === "signup" && (
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-[#002F45]/75 mb-1.5">
+                <label className="block text-xs font-bold uppercase tracking-[0.1em] text-[#002F45]/80 mb-1.5">
                   Register As
                 </label>
                 <div className="grid grid-cols-2 gap-2.5">
                   <button
                     type="button"
                     onClick={() => setRole("customer")}
-                    className={`py-2.5 px-3 rounded-xl border text-xs font-bold transition cursor-pointer ${
+                    className={`py-2.5 px-3 rounded-xl border text-xs sm:text-[13px] font-bold transition cursor-pointer ${
                       role === "customer"
-                        ? "border-[#002F45] bg-[#BCD4CC]/45 text-[#002F45]"
-                        : "border-[#002F45]/15 text-[#002F45]/65 hover:border-[#002F45]/40"
+                        ? "border-[#002F45] bg-[#BCD4CC]/50 text-[#002F45]"
+                        : "border-[#002F45]/15 text-[#002F45]/70 hover:border-[#002F45]/40"
                     }`}
                   >
-                    Customer (Book Services)
+                    Customer
                   </button>
                   <button
                     type="button"
                     onClick={() => setRole("provider")}
-                    className={`py-2.5 px-3 rounded-xl border text-xs font-bold transition cursor-pointer ${
+                    className={`py-2.5 px-3 rounded-xl border text-xs sm:text-[13px] font-bold transition cursor-pointer ${
                       role === "provider"
-                        ? "border-[#002F45] bg-[#BCD4CC]/45 text-[#002F45]"
-                        : "border-[#002F45]/15 text-[#002F45]/65 hover:border-[#002F45]/40"
+                        ? "border-[#002F45] bg-[#BCD4CC]/50 text-[#002F45]"
+                        : "border-[#002F45]/15 text-[#002F45]/70 hover:border-[#002F45]/40"
                     }`}
                   >
                     Service Provider
@@ -305,7 +313,7 @@ export default function AuthModal({
               <div>
                 <label
                   htmlFor="auth-fullname"
-                  className="block text-xs font-bold text-[#002F45] mb-1"
+                  className="block text-xs sm:text-[13px] font-bold text-[#002F45] mb-1"
                 >
                   Full Name
                 </label>
@@ -316,7 +324,7 @@ export default function AuthModal({
                   value={formData.fullName}
                   onChange={handleChange}
                   placeholder="Enter your full name"
-                  className={`w-full px-3.5 py-2.5 rounded-xl border text-sm outline-none transition ${
+                  className={`w-full px-3.5 py-2.5 rounded-xl border text-sm sm:text-[15px] outline-none transition ${
                     errors.fullName
                       ? "border-red-500 bg-red-50/40"
                       : "border-[#002F45]/20 focus:border-[#002F45]"
@@ -334,7 +342,7 @@ export default function AuthModal({
             <div>
               <label
                 htmlFor="auth-email"
-                className="block text-xs font-bold text-[#002F45] mb-1"
+                className="block text-xs sm:text-[13px] font-bold text-[#002F45] mb-1"
               >
                 Email Address
               </label>
@@ -345,7 +353,7 @@ export default function AuthModal({
                 value={formData.email}
                 onChange={handleChange}
                 placeholder="you@example.com"
-                className={`w-full px-3.5 py-2.5 rounded-xl border text-sm outline-none transition ${
+                className={`w-full px-3.5 py-2.5 rounded-xl border text-sm sm:text-[15px] outline-none transition ${
                   errors.email
                     ? "border-red-500 bg-red-50/40"
                     : "border-[#002F45]/20 focus:border-[#002F45]"
@@ -363,7 +371,7 @@ export default function AuthModal({
               <div>
                 <label
                   htmlFor="auth-phone"
-                  className="block text-xs font-bold text-[#002F45] mb-1"
+                  className="block text-xs sm:text-[13px] font-bold text-[#002F45] mb-1"
                 >
                   Phone Number
                 </label>
@@ -374,7 +382,7 @@ export default function AuthModal({
                   value={formData.phone}
                   onChange={handleChange}
                   placeholder="+92 300 1234567"
-                  className={`w-full px-3.5 py-2.5 rounded-xl border text-sm outline-none transition ${
+                  className={`w-full px-3.5 py-2.5 rounded-xl border text-sm sm:text-[15px] outline-none transition ${
                     errors.phone
                       ? "border-red-500 bg-red-50/40"
                       : "border-[#002F45]/20 focus:border-[#002F45]"
@@ -392,7 +400,7 @@ export default function AuthModal({
             <div>
               <label
                 htmlFor="auth-password"
-                className="block text-xs font-bold text-[#002F45] mb-1"
+                className="block text-xs sm:text-[13px] font-bold text-[#002F45] mb-1"
               >
                 Password
               </label>
@@ -403,7 +411,7 @@ export default function AuthModal({
                 value={formData.password}
                 onChange={handleChange}
                 placeholder="At least 6 characters"
-                className={`w-full px-3.5 py-2.5 rounded-xl border text-sm outline-none transition ${
+                className={`w-full px-3.5 py-2.5 rounded-xl border text-sm sm:text-[15px] outline-none transition ${
                   errors.password
                     ? "border-red-500 bg-red-50/40"
                     : "border-[#002F45]/20 focus:border-[#002F45]"
@@ -421,7 +429,7 @@ export default function AuthModal({
               <div>
                 <label
                   htmlFor="auth-confirm-password"
-                  className="block text-xs font-bold text-[#002F45] mb-1"
+                  className="block text-xs sm:text-[13px] font-bold text-[#002F45] mb-1"
                 >
                   Confirm Password
                 </label>
@@ -432,7 +440,7 @@ export default function AuthModal({
                   value={formData.confirmPassword}
                   onChange={handleChange}
                   placeholder="Re-enter password"
-                  className={`w-full px-3.5 py-2.5 rounded-xl border text-sm outline-none transition ${
+                  className={`w-full px-3.5 py-2.5 rounded-xl border text-sm sm:text-[15px] outline-none transition ${
                     errors.confirmPassword
                       ? "border-red-500 bg-red-50/40"
                       : "border-[#002F45]/20 focus:border-[#002F45]"
@@ -450,7 +458,7 @@ export default function AuthModal({
             <button
               type="submit"
               disabled={submitting}
-              className="w-full mt-2 bg-[#E3A750] hover:bg-[#d6983f] disabled:opacity-50 text-[#002F45] font-extrabold text-sm py-3 rounded-full shadow-sm transition cursor-pointer"
+              className="w-full mt-2 bg-[#E3A750] hover:bg-[#d6983f] disabled:opacity-50 text-[#002F45] font-extrabold text-[14px] sm:text-[15px] tracking-[0.04em] py-3.5 rounded-full shadow-sm transition cursor-pointer"
             >
               {submitting
                 ? mode === "login"
@@ -463,7 +471,7 @@ export default function AuthModal({
           </form>
 
           {/* Footer Switch Prompt */}
-          <p className="mt-5 text-center text-xs text-[#002F45]/75">
+          <p className="mt-5 text-center text-xs sm:text-[13px] text-[#002F45]/75">
             {mode === "login" ? (
               <>
                 Don&apos;t have an account?{" "}

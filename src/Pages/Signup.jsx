@@ -140,26 +140,30 @@ export default function SignUpPage({
   };
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC] text-[#002F45] flex flex-col">
+    <div
+      style={{ fontFamily: "'Montserrat', sans-serif" }}
+      className="min-h-screen bg-[#F8FAFC] text-[#002F45] flex flex-col"
+    >
       {/* Top Bar */}
       <header className="w-full bg-[#BCD4CC] border-b border-[#002F45]/10">
         <div className="max-w-7xl mx-auto px-6 lg:px-12 h-20 flex items-center justify-between">
           <button
             type="button"
             onClick={onBackHome}
-            className="text-2xl font-extrabold tracking-tight text-[#002F45] cursor-pointer"
+            className="text-3xl font-extrabold tracking-tight text-[#002F45] inline-flex items-center gap-1.5 cursor-pointer"
           >
-            Sahulat
+            <span>Sahulat</span>
+            <span className="w-2.5 h-2.5 rounded-full bg-[#E3A750] inline-block translate-y-0.5" />
           </button>
 
-          <div className="flex items-center gap-3">
-            <span className="hidden sm:inline text-sm text-[#002F45]/75">
+          <div className="flex items-center gap-3.5">
+            <span className="hidden sm:inline text-[14px] font-medium text-[#002F45]/80">
               Already registered?
             </span>
             <button
               type="button"
               onClick={onSwitchToLogin}
-              className="bg-[#002F45] hover:bg-[#003f5c] text-white font-semibold text-sm px-5 py-2.5 rounded-full transition cursor-pointer"
+              className="bg-[#002F45] hover:bg-[#003f5c] text-white font-bold text-[14px] tracking-[0.03em] px-6 py-2.5 rounded-full transition cursor-pointer"
             >
               Login
             </button>
@@ -171,36 +175,38 @@ export default function SignUpPage({
       <main className="flex-1 max-w-6xl w-full mx-auto px-6 py-10 lg:py-14 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         {/* Left Info Panel */}
         <div className="lg:col-span-5 bg-[#002F45] text-white rounded-3xl p-7 sm:p-9 space-y-6 shadow-md">
-          <span className="inline-block bg-[#E3A750] text-[#002F45] text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full">
+          <span className="inline-block bg-[#E3A750] text-[#002F45] text-xs font-extrabold uppercase tracking-[0.16em] px-3.5 py-1.5 rounded-full">
             JOIN SAHULAT
           </span>
 
-          <h1 className="text-3xl sm:text-4xl font-extrabold leading-tight">
-            Create Your Account in Minutes
+          <h1 className="text-[30px] sm:text-[36px] font-extrabold leading-[1.15] tracking-[0.02em] uppercase">
+            Create Your <span className="font-medium">Account</span> In Minutes
           </h1>
 
-          <p className="text-sm sm:text-base text-white/80 leading-relaxed">
+          <p className="text-[15px] sm:text-[16px] font-normal text-white/80 leading-[1.65]">
             Book trusted home maintenance professionals or register as a service
             provider to manage assigned requests seamlessly.
           </p>
 
-          <div className="space-y-3 pt-2 border-t border-white/15 text-sm">
+          <div className="space-y-4 pt-3 border-t border-white/15 text-[14px]">
             <div className="flex items-start gap-3">
-              <span className="w-6 h-6 rounded-full bg-[#E3A750] text-[#002F45] font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">
+              <span className="w-6 h-6 rounded-full bg-[#E3A750] text-[#002F45] font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">
                 1
               </span>
-              <p className="text-white/85">
-                <strong className="text-white">Customers:</strong> Post service
-                requests and track booking status in real time.
+              <p className="text-white/85 leading-[1.55]">
+                <strong className="text-white font-bold">Customers:</strong>{" "}
+                Post service requests and track booking status in real time.
               </p>
             </div>
 
             <div className="flex items-start gap-3">
-              <span className="w-6 h-6 rounded-full bg-[#E3A750] text-[#002F45] font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">
+              <span className="w-6 h-6 rounded-full bg-[#E3A750] text-[#002F45] font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">
                 2
               </span>
-              <p className="text-white/85">
-                <strong className="text-white">Service Providers:</strong>{" "}
+              <p className="text-white/85 leading-[1.55]">
+                <strong className="text-white font-bold">
+                  Service Providers:
+                </strong>{" "}
                 Complete verification and take on approved home jobs.
               </p>
             </div>
@@ -210,15 +216,17 @@ export default function SignUpPage({
         {/* Right Sign Up Form Card */}
         <div className="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-9 border border-[#002F45]/10 shadow-sm">
           <div className="mb-6">
-            <h2 className="text-2xl font-extrabold text-[#002F45]">Sign Up</h2>
-            <p className="text-sm text-[#002F45]/70 mt-1">
+            <h2 className="text-[24px] sm:text-[28px] font-extrabold tracking-[0.02em] uppercase text-[#002F45]">
+              Sign <span className="font-medium">Up</span>
+            </h2>
+            <p className="text-[14px] sm:text-[15px] text-[#002F45]/75 mt-1 leading-[1.6]">
               Fill in your details below to get started.
             </p>
           </div>
 
           {/* Role Toggle */}
           <div className="mb-6">
-            <label className="block text-xs font-bold uppercase tracking-wider text-[#002F45]/75 mb-2">
+            <label className="block text-xs font-bold uppercase tracking-[0.12em] text-[#002F45]/80 mb-2">
               Select Account Role
             </label>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -231,8 +239,10 @@ export default function SignUpPage({
                     : "border-[#002F45]/15 text-[#002F45]/70 hover:border-[#002F45]/40"
                 }`}
               >
-                <p className="text-sm font-extrabold">Customer</p>
-                <p className="text-xs opacity-80 mt-0.5">
+                <p className="text-[14px] sm:text-[15px] font-extrabold">
+                  Customer
+                </p>
+                <p className="text-xs sm:text-[13px] opacity-80 mt-0.5">
                   Book home repairs &amp; maintenance
                 </p>
               </button>
@@ -246,8 +256,10 @@ export default function SignUpPage({
                     : "border-[#002F45]/15 text-[#002F45]/70 hover:border-[#002F45]/40"
                 }`}
               >
-                <p className="text-sm font-extrabold">Service Provider</p>
-                <p className="text-xs opacity-80 mt-0.5">
+                <p className="text-[14px] sm:text-[15px] font-extrabold">
+                  Service Provider
+                </p>
+                <p className="text-xs sm:text-[13px] opacity-80 mt-0.5">
                   Offer technical &amp; home services
                 </p>
               </button>
@@ -255,7 +267,7 @@ export default function SignUpPage({
           </div>
 
           {successMessage && (
-            <div className="mb-5 px-4 py-3 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm font-semibold">
+            <div className="mb-5 px-4 py-3 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-[13px] sm:text-[14px] font-semibold">
               {successMessage}
             </div>
           )}
@@ -266,7 +278,7 @@ export default function SignUpPage({
               <div>
                 <label
                   htmlFor="signup-fullname"
-                  className="block text-xs font-bold text-[#002F45] mb-1"
+                  className="block text-xs sm:text-[13px] font-bold text-[#002F45] mb-1"
                 >
                   Full Name *
                 </label>
@@ -277,7 +289,7 @@ export default function SignUpPage({
                   value={formData.fullName}
                   onChange={handleChange}
                   placeholder="e.g. Ayesha Khan"
-                  className={`w-full px-3.5 py-2.5 rounded-xl border text-sm outline-none transition ${
+                  className={`w-full px-3.5 py-2.5 rounded-xl border text-sm sm:text-[15px] outline-none transition ${
                     errors.fullName
                       ? "border-red-500 bg-red-50/40"
                       : "border-[#002F45]/20 focus:border-[#002F45]"
@@ -294,7 +306,7 @@ export default function SignUpPage({
               <div>
                 <label
                   htmlFor="signup-email"
-                  className="block text-xs font-bold text-[#002F45] mb-1"
+                  className="block text-xs sm:text-[13px] font-bold text-[#002F45] mb-1"
                 >
                   Email Address *
                 </label>
@@ -305,7 +317,7 @@ export default function SignUpPage({
                   value={formData.email}
                   onChange={handleChange}
                   placeholder="name@example.com"
-                  className={`w-full px-3.5 py-2.5 rounded-xl border text-sm outline-none transition ${
+                  className={`w-full px-3.5 py-2.5 rounded-xl border text-sm sm:text-[15px] outline-none transition ${
                     errors.email
                       ? "border-red-500 bg-red-50/40"
                       : "border-[#002F45]/20 focus:border-[#002F45]"
@@ -324,7 +336,7 @@ export default function SignUpPage({
               <div>
                 <label
                   htmlFor="signup-phone"
-                  className="block text-xs font-bold text-[#002F45] mb-1"
+                  className="block text-xs sm:text-[13px] font-bold text-[#002F45] mb-1"
                 >
                   Phone Number *
                 </label>
@@ -335,7 +347,7 @@ export default function SignUpPage({
                   value={formData.phone}
                   onChange={handleChange}
                   placeholder="+92 300 0000000"
-                  className={`w-full px-3.5 py-2.5 rounded-xl border text-sm outline-none transition ${
+                  className={`w-full px-3.5 py-2.5 rounded-xl border text-sm sm:text-[15px] outline-none transition ${
                     errors.phone
                       ? "border-red-500 bg-red-50/40"
                       : "border-[#002F45]/20 focus:border-[#002F45]"
@@ -352,7 +364,7 @@ export default function SignUpPage({
               <div>
                 <label
                   htmlFor="signup-city"
-                  className="block text-xs font-bold text-[#002F45] mb-1"
+                  className="block text-xs sm:text-[13px] font-bold text-[#002F45] mb-1"
                 >
                   City *
                 </label>
@@ -363,7 +375,7 @@ export default function SignUpPage({
                   value={formData.city}
                   onChange={handleChange}
                   placeholder="e.g. Karachi"
-                  className={`w-full px-3.5 py-2.5 rounded-xl border text-sm outline-none transition ${
+                  className={`w-full px-3.5 py-2.5 rounded-xl border text-sm sm:text-[15px] outline-none transition ${
                     errors.city
                       ? "border-red-500 bg-red-50/40"
                       : "border-[#002F45]/20 focus:border-[#002F45]"
@@ -383,7 +395,7 @@ export default function SignUpPage({
                 <div>
                   <label
                     htmlFor="signup-specialty"
-                    className="block text-xs font-bold text-[#002F45] mb-1"
+                    className="block text-xs sm:text-[13px] font-bold text-[#002F45] mb-1"
                   >
                     Primary Service *
                   </label>
@@ -392,7 +404,7 @@ export default function SignUpPage({
                     name="specialty"
                     value={formData.specialty}
                     onChange={handleChange}
-                    className={`w-full px-3.5 py-2.5 rounded-xl border text-sm bg-white outline-none transition ${
+                    className={`w-full px-3.5 py-2.5 rounded-xl border text-sm sm:text-[15px] bg-white outline-none transition ${
                       errors.specialty
                         ? "border-red-500 bg-red-50/40"
                         : "border-[#002F45]/20 focus:border-[#002F45]"
@@ -422,7 +434,7 @@ export default function SignUpPage({
                 <div>
                   <label
                     htmlFor="signup-experience"
-                    className="block text-xs font-bold text-[#002F45] mb-1"
+                    className="block text-xs sm:text-[13px] font-bold text-[#002F45] mb-1"
                   >
                     Experience (Years) *
                   </label>
@@ -434,7 +446,7 @@ export default function SignUpPage({
                     value={formData.experience}
                     onChange={handleChange}
                     placeholder="e.g. 3"
-                    className={`w-full px-3.5 py-2.5 rounded-xl border text-sm outline-none transition ${
+                    className={`w-full px-3.5 py-2.5 rounded-xl border text-sm sm:text-[15px] outline-none transition ${
                       errors.experience
                         ? "border-red-500 bg-red-50/40"
                         : "border-[#002F45]/20 focus:border-[#002F45]"
@@ -454,7 +466,7 @@ export default function SignUpPage({
               <div>
                 <label
                   htmlFor="signup-password"
-                  className="block text-xs font-bold text-[#002F45] mb-1"
+                  className="block text-xs sm:text-[13px] font-bold text-[#002F45] mb-1"
                 >
                   Password *
                 </label>
@@ -466,7 +478,7 @@ export default function SignUpPage({
                     value={formData.password}
                     onChange={handleChange}
                     placeholder="Min. 6 characters"
-                    className={`w-full px-3.5 py-2.5 pr-16 rounded-xl border text-sm outline-none transition ${
+                    className={`w-full px-3.5 py-2.5 pr-16 rounded-xl border text-sm sm:text-[15px] outline-none transition ${
                       errors.password
                         ? "border-red-500 bg-red-50/40"
                         : "border-[#002F45]/20 focus:border-[#002F45]"
@@ -490,7 +502,7 @@ export default function SignUpPage({
               <div>
                 <label
                   htmlFor="signup-confirm-password"
-                  className="block text-xs font-bold text-[#002F45] mb-1"
+                  className="block text-xs sm:text-[13px] font-bold text-[#002F45] mb-1"
                 >
                   Confirm Password *
                 </label>
@@ -502,7 +514,7 @@ export default function SignUpPage({
                     value={formData.confirmPassword}
                     onChange={handleChange}
                     placeholder="Repeat password"
-                    className={`w-full px-3.5 py-2.5 pr-16 rounded-xl border text-sm outline-none transition ${
+                    className={`w-full px-3.5 py-2.5 pr-16 rounded-xl border text-sm sm:text-[15px] outline-none transition ${
                       errors.confirmPassword
                         ? "border-red-500 bg-red-50/40"
                         : "border-[#002F45]/20 focus:border-[#002F45]"
@@ -526,7 +538,7 @@ export default function SignUpPage({
 
             {/* Terms Checkbox */}
             <div>
-              <label className="inline-flex items-start gap-2.5 text-xs text-[#002F45]/80 cursor-pointer">
+              <label className="inline-flex items-start gap-2.5 text-xs sm:text-[13px] text-[#002F45]/80 cursor-pointer">
                 <input
                   type="checkbox"
                   name="agreeTerms"
@@ -548,14 +560,14 @@ export default function SignUpPage({
             {/* Submit */}
             <button
               type="submit"
-              className="w-full mt-2 bg-[#E3A750] hover:bg-[#d6983f] text-[#002F45] font-extrabold text-sm sm:text-base py-3.5 rounded-full shadow-sm transition cursor-pointer"
+              className="w-full mt-2 bg-[#E3A750] hover:bg-[#d6983f] text-[#002F45] font-extrabold text-[14px] sm:text-[15px] tracking-[0.04em] py-3.5 rounded-full shadow-sm transition cursor-pointer"
             >
               Create {role === "provider" ? "Service Provider" : "Customer"}{" "}
               Account
             </button>
           </form>
 
-          <p className="mt-6 text-center text-xs sm:text-sm text-[#002F45]/75">
+          <p className="mt-6 text-center text-xs sm:text-[14px] text-[#002F45]/75">
             Already have an account?{" "}
             <button
               type="button"
