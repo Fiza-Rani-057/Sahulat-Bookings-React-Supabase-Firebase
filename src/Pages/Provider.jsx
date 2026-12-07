@@ -194,7 +194,7 @@ export default function ProviderDashboard({ profile, onBackHome, onLogout }) {
               onClick={onBackHome}
               className="border border-white/25 text-white text-xs sm:text-sm font-semibold px-4 py-2 rounded-full cursor-pointer"
             >
-              Landing Page
+             Back to Home
             </button>
             <button
               type="button"
