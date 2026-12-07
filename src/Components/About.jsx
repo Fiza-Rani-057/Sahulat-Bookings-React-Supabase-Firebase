@@ -97,13 +97,6 @@ export default function AboutSection() {
                   {card.text}
                 </p>
               </div>
-
-              <a
-                href="#services"
-                className="inline-flex items-center gap-1.5 text-[13px] font-bold tracking-[0.03em] text-[#002F45] mt-5 hover:text-[#E3A750] transition"
-              >
-                Learn More <span>→</span>
-              </a>
             </div>
           ))}
         </div>
