@@ -74,7 +74,7 @@ export default function AdminDashboard({ profile, onLogout }) {
       supabase
         .from("profiles")
         .select("*")
-        .neq("role" , "admin")
+        .neq("role", "admin")
         .order("created_at", { ascending: false }),
     ]);
 
@@ -88,7 +88,7 @@ export default function AdminDashboard({ profile, onLogout }) {
       setErrorMsg((prev) =>
         prev
           ? `${prev} | Bookings error: ${bkgError.message}`
-          : `Bookings error: ${bkgError.message}`
+          : `Bookings error: ${bkgError.message}`,
       );
     } else {
       setBookings(bkgs || []);
@@ -109,17 +109,17 @@ export default function AdminDashboard({ profile, onLogout }) {
       .on(
         "postgres_changes",
         { event: "*", schema: "public", table: "provider_profiles" },
-        () => loadAdminData()
+        () => loadAdminData(),
       )
       .on(
         "postgres_changes",
         { event: "*", schema: "public", table: "bookings" },
-        () => loadAdminData()
+        () => loadAdminData(),
       )
       .on(
         "postgres_changes",
         { event: "*", schema: "public", table: "profiles" },
-        () => loadAdminData()
+        () => loadAdminData(),
       )
       .subscribe();
 
@@ -177,13 +177,13 @@ export default function AdminDashboard({ profile, onLogout }) {
   };
 
   const pendingCount = providers.filter(
-    (p) => p.approval_status === "pending"
+    (p) => p.approval_status === "pending",
   ).length;
   const approvedCount = providers.filter(
-    (p) => p.approval_status === "approved"
+    (p) => p.approval_status === "approved",
   ).length;
   const completedBookings = bookings.filter(
-    (b) => b.status === "Completed"
+    (b) => b.status === "Completed",
   ).length;
 
   const getBadgeCount = (id) => {
@@ -206,8 +206,7 @@ export default function AdminDashboard({ profile, onLogout }) {
   });
 
   const filteredBookings = bookings.filter((b) => {
-    const matchesStatus =
-      bookingFilter === "all" || b.status === bookingFilter;
+    const matchesStatus = bookingFilter === "all" || b.status === bookingFilter;
     const q = searchQuery.toLowerCase();
     const matchesSearch =
       !q ||
@@ -217,18 +216,23 @@ export default function AdminDashboard({ profile, onLogout }) {
     return matchesStatus && matchesSearch;
   });
 
- const filteredUsers = users.filter((u) => {
-  if (String(u.role || "").trim().toLowerCase() === "admin") return false;
+  const filteredUsers = users.filter((u) => {
+    if (
+      String(u.role || "")
+        .trim()
+        .toLowerCase() === "admin"
+    )
+      return false;
 
-  const q = searchQuery.toLowerCase();
-  return (
-    !q ||
-    (u.full_name || "").toLowerCase().includes(q) ||
-    (u.email || "").toLowerCase().includes(q) ||
-    (u.role || "").toLowerCase().includes(q) ||
-    (u.city || "").toLowerCase().includes(q)
-  );
-});
+    const q = searchQuery.toLowerCase();
+    return (
+      !q ||
+      (u.full_name || "").toLowerCase().includes(q) ||
+      (u.email || "").toLowerCase().includes(q) ||
+      (u.role || "").toLowerCase().includes(q) ||
+      (u.city || "").toLowerCase().includes(q)
+    );
+  });
   const currentNav =
     SIDEBAR_LINKS.find((item) => item.id === activeTab) || SIDEBAR_LINKS[0];
 
@@ -276,7 +280,10 @@ export default function AdminDashboard({ profile, onLogout }) {
           </div>
 
           {/* Navigation Menu */}
-          <nav className="p-4 space-y-1.5" aria-label="Admin Sidebar Navigation">
+          <nav
+            className="p-4 space-y-1.5"
+            aria-label="Admin Sidebar Navigation"
+          >
             {SIDEBAR_LINKS.map((item) => {
               const isActive = activeTab === item.id;
               const badgeVal = getBadgeCount(item.id);
@@ -298,7 +305,9 @@ export default function AdminDashboard({ profile, onLogout }) {
                     </p>
                     <p
                       className={`text-[11px] mt-0.5 ${
-                        isActive ? "text-[#002F45]/80 font-semibold" : "text-white/55"
+                        isActive
+                          ? "text-[#002F45]/80 font-semibold"
+                          : "text-white/55"
                       }`}
                     >
                       {item.subtitle}
@@ -336,7 +345,7 @@ export default function AdminDashboard({ profile, onLogout }) {
           <button
             type="button"
             onClick={onLogout}
-            className="w-full py-2.5 rounded-full bg-red-500 hover:bg-red-600 text-white text-xs font-extrabold transition cursor-pointer"
+            className="w-full py-2.5 rounded-full bg-[#E3A750] hover:bg-[#d6983f] text-[#002F45] text-xs font-extrabold transition cursor-pointer"
           >
             Logout
           </button>
@@ -361,9 +370,7 @@ export default function AdminDashboard({ profile, onLogout }) {
               <h1 className="text-xl sm:text-2xl font-extrabold text-[#002F45]">
                 {currentNav.label}
               </h1>
-              <p className="text-xs text-[#002F45]/65">
-                {currentNav.subtitle}
-              </p>
+              <p className="text-xs text-[#002F45]/65">{currentNav.subtitle}</p>
             </div>
           </div>
 
@@ -706,7 +713,9 @@ export default function AdminDashboard({ profile, onLogout }) {
                             <td className="py-3 pr-4 font-extrabold">
                               {bkg.tracking_number}
                             </td>
-                            <td className="py-3 pr-4">{bkg.service_category}</td>
+                            <td className="py-3 pr-4">
+                              {bkg.service_category}
+                            </td>
                             <td className="py-3 pr-4">{bkg.area}</td>
                             <td className="py-3 pr-4">{bkg.scheduled_slot}</td>
                             <td className="py-3 pr-4">
@@ -726,7 +735,7 @@ export default function AdminDashboard({ profile, onLogout }) {
                                 onChange={(e) =>
                                   handleBookingStatusChange(
                                     bkg.id,
-                                    e.target.value
+                                    e.target.value,
                                   )
                                 }
                                 className="px-2.5 py-1 rounded-lg border border-[#002F45]/20 text-xs font-semibold bg-white"
