@@ -1,4 +1,5 @@
 import React from "react";
+import Serviceimg from "../assets/service.png";
 
 export default function Hero({ onGetExpertClick }) {
   const handleExploreClick = () => {
@@ -46,13 +47,13 @@ export default function Hero({ onGetExpertClick }) {
           </div>
         </div>
 
-        {/* Right Column: Circular Technician Image */}
+        {/* Right Column: Clean Framed Image */}
         <div className="lg:col-span-6 flex justify-center lg:justify-end">
-          <div className="w-72 h-72 sm:w-96 sm:h-96 lg:w-[420px] lg:h-[420px] rounded-full bg-[#E3A750] flex items-end justify-center overflow-hidden shadow-md">
+     <div className="relative w-full max-w-[500px]p-3 s">
             <img
-              src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=900&q=80"
+              src={Serviceimg}
               alt="Sahulat Home Service Technician"
-              className="w-[92%] h-[92%] object-cover object-top rounded-full"
+              className="w-full h-72 sm:h-88 lg:h-[380px] object-cover object-top rounded-2xl"
             />
           </div>
         </div>
