@@ -11,25 +11,27 @@ export default function Hero({ onGetExpertClick }) {
   return (
     <section
       id="home"
-      className="w-full bg-[#BCD4CC] pt-10 pb-16 lg:pt-14 lg:pb-24 overflow-hidden"
+      style={{ fontFamily: "'Montserrat', sans-serif" }}
+      className="w-full bg-[#BCD4CC] pt-12 pb-16 lg:pt-16 lg:pb-24 overflow-hidden"
     >
       <div className="max-w-7xl mx-auto px-6 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
         {/* Left Column */}
         <div className="lg:col-span-6 space-y-6">
-          <h1 className="text-4xl sm:text-5xl lg:text-[54px] font-extrabold text-[#002F45] leading-[1.12] tracking-tight">
-            Your Trusted Partner for Home Services
+          <h1 className="text-[36px] sm:text-[46px] lg:text-[54px] font-extrabold text-[#002F45] leading-[1.12] tracking-[0.02em] uppercase">
+            Your Trusted <span className="font-medium">Partner</span> For Home
+            Services
           </h1>
 
-          <p className="text-base sm:text-lg text-[#002F45]/80 max-w-xl leading-relaxed">
+          <p className="text-[16px] sm:text-[18px] font-normal text-[#002F45]/85 max-w-xl leading-[1.65]">
             Discover the convenience of professional home services. Experience
             quality and reliability with every service.
           </p>
 
-          <div className="flex flex-wrap items-center gap-3 sm:gap-4 pt-2">
+          <div className="flex flex-wrap items-center gap-3.5 sm:gap-4 pt-2">
             <button
               type="button"
               onClick={onGetExpertClick}
-              className="bg-[#E3A750] hover:bg-[#d6983f] text-[#002F45] font-semibold text-sm sm:text-base px-6 py-3 rounded-full shadow-sm transition cursor-pointer"
+              className="bg-[#E3A750] hover:bg-[#d6983f] text-[#002F45] font-bold text-[15px] sm:text-[16px] tracking-[0.04em] px-7 py-3.5 rounded-full shadow-sm transition cursor-pointer"
             >
               Get an Expert
             </button>
@@ -37,7 +39,7 @@ export default function Hero({ onGetExpertClick }) {
             <button
               type="button"
               onClick={handleExploreClick}
-              className="bg-[#002F45] hover:bg-[#003f5c] text-white font-semibold text-sm sm:text-base px-6 py-3 rounded-full shadow-sm transition cursor-pointer"
+              className="bg-[#002F45] hover:bg-[#003f5c] text-white font-bold text-[15px] sm:text-[16px] tracking-[0.04em] px-7 py-3.5 rounded-full shadow-sm transition cursor-pointer"
             >
               Explore Services
             </button>
