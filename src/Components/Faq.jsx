@@ -43,15 +43,23 @@ export default function FaqSection() {
   const faqs = showAll ? [...INITIAL_FAQS, ...EXTRA_FAQS] : INITIAL_FAQS;
 
   return (
-    <section className="max-w-7xl mx-auto px-6 lg:px-12 py-14 lg:py-20">
+    <section
+      id="faq"
+      style={{ fontFamily: "'Montserrat', sans-serif" }}
+      className="max-w-7xl mx-auto px-6 lg:px-12 py-14 lg:py-20"
+    >
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
         {/* Left Column */}
         <div className="lg:col-span-5 space-y-4">
-          <h2 className="text-3xl sm:text-4xl font-extrabold leading-tight text-[#002F45]">
-            Frequently Asked Questions
+          <p className="text-xs sm:text-sm font-bold uppercase tracking-[0.2em] text-[#E3A750]">
+            SUPPORT &amp; HELP
+          </p>
+
+          <h2 className="text-[28px] sm:text-[36px] lg:text-[42px] font-extrabold leading-[1.15] tracking-[0.02em] uppercase text-[#002F45]">
+            Frequently Asked <span className="font-medium">Questions</span>
           </h2>
 
-          <p className="text-sm sm:text-base text-[#002F45]/75 leading-relaxed">
+          <p className="text-[15px] sm:text-[17px] font-normal text-[#002F45]/80 leading-[1.65]">
             Find answers to some of the most common questions we receive from
             our customers. If you don&apos;t find what you&apos;re looking for,
             feel free to contact us directly.
@@ -61,7 +69,7 @@ export default function FaqSection() {
             <button
               type="button"
               onClick={() => setShowAll((prev) => !prev)}
-              className="bg-[#E3A750] hover:bg-[#d6983f] text-[#002F45] font-semibold text-sm px-6 py-2.5 rounded-full transition cursor-pointer"
+              className="bg-[#E3A750] hover:bg-[#d6983f] text-[#002F45] font-bold text-[14px] sm:text-[15px] tracking-[0.04em] px-7 py-3 rounded-full shadow-sm transition cursor-pointer"
             >
               {showAll ? "Show Less" : "See More"}
             </button>
@@ -69,30 +77,34 @@ export default function FaqSection() {
         </div>
 
         {/* Right Column: Accordion */}
-        <div className="lg:col-span-7 space-y-3">
+        <div className="lg:col-span-7 space-y-3.5">
           {faqs.map((faq, index) => {
             const isOpen = openIndex === index;
             return (
               <div
                 key={faq.question}
-                className="bg-white border border-[#002F45]/10 rounded-xl overflow-hidden shadow-2xs"
+                className={`bg-white border rounded-2xl overflow-hidden transition ${
+                  isOpen
+                    ? "border-[#002F45]/30 shadow-sm"
+                    : "border-[#002F45]/10 shadow-2xs"
+                }`}
               >
                 <button
                   type="button"
                   onClick={() => setOpenIndex(isOpen ? -1 : index)}
-                  className="w-full px-5 py-4 flex items-center justify-between text-left gap-4 cursor-pointer"
+                  className="w-full px-5 sm:px-6 py-4 flex items-center justify-between text-left gap-4 cursor-pointer"
                 >
-                  <span className="text-sm sm:text-base font-bold text-[#002F45]">
+                  <span className="text-[15px] sm:text-[16px] font-bold tracking-[0.01em] text-[#002F45]">
                     {faq.question}
                   </span>
 
-                  <span className="w-7 h-7 rounded-md bg-[#E3A750] text-[#002F45] font-bold flex items-center justify-center shrink-0">
+                  <span className="w-8 h-8 rounded-lg bg-[#E3A750] text-[#002F45] text-base font-extrabold flex items-center justify-center shrink-0">
                     {isOpen ? "−" : "+"}
                   </span>
                 </button>
 
                 {isOpen && (
-                  <div className="px-5 pb-4 pt-2 text-sm text-[#002F45]/75 leading-relaxed border-t border-[#002F45]/10">
+                  <div className="px-5 sm:px-6 pb-4 pt-3 text-[14px] sm:text-[15px] text-[#002F45]/80 leading-[1.65] border-t border-[#002F45]/10 bg-[#F8FAFC]/60">
                     {faq.answer}
                   </div>
                 )}

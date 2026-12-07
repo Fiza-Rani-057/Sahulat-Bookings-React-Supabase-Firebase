@@ -1,4 +1,5 @@
 import React from "react";
+import Serviceimg from "../assets/service2.png";
 
 export default function EmergencyBanner({ onCallClick, onLearnMoreClick }) {
   return (
@@ -38,9 +39,10 @@ export default function EmergencyBanner({ onCallClick, onLearnMoreClick }) {
         {/* Right Column: Technician Portrait */}
         <div className="lg:col-span-4 flex justify-center lg:justify-end">
           <img
-            src="https://images.unsplash.com/photo-1540569014015-19a7be504e3a?auto=format&fit=crop&w=500&q=80"
+            src= {Serviceimg}
             alt="Sahulat technician ready for urgent repairs"
-            className="w-48 h-48 sm:w-56 sm:h-56 object-cover object-top rounded-2xl border-2 border-[#E3A750]/60 shadow-sm"
+            className="w-48 h-48 sm:w-60 sm:h-60 object-cover 
+            object-top rounded-2xl "
           />
         </div>
       </div>
