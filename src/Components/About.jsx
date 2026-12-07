@@ -20,22 +20,27 @@ const INFO_CARDS = [
 
 export default function AboutSection() {
   return (
-    <section id="about" className="w-full pb-16 ">
-      {/* Top Ash Gray Band: Heading + 4 Photos */}
-      <div className="bg-[#BCD4CC] pt-4 pb-20">
+    <section
+      id="about"
+      style={{ fontFamily: "'Montserrat', sans-serif" }}
+      className="w-full pb-16"
+    >
+      {/* Top Sage Band: Heading + 4 Photos */}
+      <div className="bg-[#BCD4CC] pt-8 pb-24">
         <div className="max-w-7xl mx-auto px-6 lg:px-12">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end mb-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end mb-10">
             <div className="lg:col-span-6">
-              <p className="text-xs font-bold uppercase tracking-widest text-[#002F45]/70 mb-2">
+              <p className="text-xs sm:text-sm font-bold uppercase tracking-[0.2em] text-[#002F45]/75 mb-2">
                 ABOUT US
               </p>
-              <h2 className="text-3xl sm:text-4xl font-extrabold leading-tight text-[#002F45]">
-                Over a Decade of Excellence in Services
+              <h2 className="text-[28px] sm:text-[36px] lg:text-[42px] font-extrabold leading-[1.15] tracking-[0.02em] uppercase text-[#002F45]">
+                Over a Decade of{" "}
+                <span className="font-medium">Excellence</span> in Services
               </h2>
             </div>
 
             <div className="lg:col-span-6">
-              <p className="text-sm sm:text-base text-[#002F45]/80 leading-relaxed">
+              <p className="text-[15px] sm:text-[17px] font-normal text-[#002F45]/85 leading-[1.65]">
                 Where quality and customer satisfaction come first. With years of
                 hands-on field experience, we&apos;ve built a reputation for
                 delivering reliable work tailored to modern homes.
@@ -70,7 +75,7 @@ export default function AboutSection() {
       </div>
 
       {/* Overlapping 3 White Strip Cards */}
-      <div className="max-w-7xl mx-auto px-6 lg:px-12 -mt-10 mt-20 relative z-10">
+  <div className="max-w-7xl mx-auto px-6 lg:px-12 mt-20 relative z-10">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
           {INFO_CARDS.map((card) => (
             <div
@@ -78,24 +83,24 @@ export default function AboutSection() {
               className="bg-white rounded-2xl p-6 shadow-sm border border-[#002F45]/10 flex flex-col justify-between"
             >
               <div>
-                <div className="flex items-center gap-3 mb-3">
+                <div className="flex items-center gap-3 mb-3.5">
                   <img
                     src={card.img}
                     alt={card.badge}
                     className="w-11 h-11 rounded-full object-cover border border-[#002F45]/15"
                   />
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-[#002F45] bg-[#BCD4CC]/60 px-2.5 py-1 rounded-md">
+                  <span className="text-xs font-extrabold uppercase tracking-[0.08em] text-[#002F45] bg-[#BCD4CC]/60 px-2.5 py-1 rounded-md">
                     {card.badge}
                   </span>
                 </div>
-                <p className="text-sm text-[#002F45]/80 leading-relaxed">
+                <p className="text-[14px] sm:text-[15px] text-[#002F45]/80 leading-[1.6]">
                   {card.text}
                 </p>
               </div>
 
               <a
                 href="#services"
-                className="inline-flex items-center gap-1 text-xs font-bold text-[#002F45] mt-4 hover:underline"
+                className="inline-flex items-center gap-1.5 text-[13px] font-bold tracking-[0.03em] text-[#002F45] mt-5 hover:text-[#E3A750] transition"
               >
                 Learn More <span>→</span>
               </a>
