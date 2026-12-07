@@ -200,7 +200,10 @@ export default function CustomerDashboard({ profile, onBackHome, onLogout }) {
 
   if (!customerId) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-[#F1F5F9] text-[#002F45] font-bold">
+      <div
+        style={{ fontFamily: "'Montserrat', sans-serif" }}
+        className="min-h-screen flex items-center justify-center bg-[#F1F5F9] text-[#002F45] text-sm font-bold"
+      >
         Loading customer profile...
       </div>
     );
@@ -220,17 +223,17 @@ export default function CustomerDashboard({ profile, onBackHome, onLogout }) {
     <section className="bg-white rounded-3xl p-6 border border-[#002F45]/10 space-y-4">
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-lg font-extrabold text-[#002F45]">
+          <h2 className="text-[19px] font-extrabold text-[#002F45]">
             Recent Bookings
           </h2>
-          <p className="text-xs text-[#002F45]/65 mt-0.5">
+          <p className="text-xs sm:text-[13px] text-[#002F45]/70 mt-0.5">
             Latest service requests and live statuses
           </p>
         </div>
         <button
           type="button"
           onClick={() => selectTab("bookings")}
-          className="text-xs font-extrabold text-[#002F45] underline cursor-pointer"
+          className="text-xs sm:text-[13px] font-extrabold text-[#002F45] underline cursor-pointer"
         >
           View all ({bookings.length})
         </button>
@@ -239,7 +242,7 @@ export default function CustomerDashboard({ profile, onBackHome, onLogout }) {
       <div className="overflow-x-auto">
         <table className="w-full text-left text-sm">
           <thead>
-            <tr className="border-b border-[#002F45]/15 text-xs uppercase text-[#002F45]/70">
+            <tr className="border-b border-[#002F45]/15 text-xs uppercase tracking-[0.06em] text-[#002F45]/75">
               <th className="py-3 pr-4">Tracking ID</th>
               <th className="py-3 pr-4">Service</th>
               <th className="py-3 pr-4">Area</th>
@@ -271,7 +274,7 @@ export default function CustomerDashboard({ profile, onBackHome, onLogout }) {
               <tr>
                 <td
                   colSpan="5"
-                  className="py-6 text-center text-sm text-[#002F45]/60"
+                  className="py-6 text-center text-sm text-[#002F45]/65"
                 >
                   No recent bookings yet.
                 </td>
@@ -286,10 +289,10 @@ export default function CustomerDashboard({ profile, onBackHome, onLogout }) {
   const renderBookingFormSection = () => (
     <section className="bg-white rounded-3xl p-6 border border-[#002F45]/10 space-y-5">
       <div>
-        <h2 className="text-xl font-extrabold text-[#002F45]">
+        <h2 className="text-[20px] sm:text-[22px] font-extrabold text-[#002F45]">
           Approved Providers &amp; Booking
         </h2>
-        <p className="text-xs text-[#002F45]/65 mt-0.5">
+        <p className="text-xs sm:text-[13px] text-[#002F45]/70 mt-0.5">
           Select a verified technician and confirm your preferred time slot
         </p>
       </div>
@@ -298,7 +301,7 @@ export default function CustomerDashboard({ profile, onBackHome, onLogout }) {
         <select
           value={categoryFilter}
           onChange={(e) => setCategoryFilter(e.target.value)}
-          className="px-3.5 py-2.5 rounded-xl border border-[#002F45]/20 text-sm font-medium bg-white text-[#002F45] outline-none focus:border-[#002F45]"
+          className="px-3.5 py-2.5 rounded-xl border border-[#002F45]/20 text-sm font-semibold bg-white text-[#002F45] outline-none focus:border-[#002F45]"
         >
           <option value="All">All Categories</option>
           <option value="Plumbing Services">Plumbing Services</option>
@@ -336,14 +339,14 @@ export default function CustomerDashboard({ profile, onBackHome, onLogout }) {
               }`}
             >
               <div className="flex items-center justify-between gap-2">
-                <p className="font-extrabold text-sm text-[#002F45]">
+                <p className="font-extrabold text-[15px] text-[#002F45]">
                   {prov.profiles?.full_name || "Verified Provider"}
                 </p>
                 <span className="text-xs font-extrabold bg-[#E3A750] text-[#002F45] px-3 py-1 rounded-full">
                   {prov.price_range}
                 </span>
               </div>
-              <p className="text-xs text-[#002F45]/80 mt-1 font-medium">
+              <p className="text-xs sm:text-[13px] text-[#002F45]/80 mt-1 font-medium">
                 {prov.service_category} • Areas:{" "}
                 {(prov.areas || []).join(", ") || "Karachi"}
               </p>
@@ -351,7 +354,7 @@ export default function CustomerDashboard({ profile, onBackHome, onLogout }) {
           );
         })}
         {filteredProviders.length === 0 && (
-          <p className="text-sm text-[#002F45]/60 py-4 text-center">
+          <p className="text-sm text-[#002F45]/65 py-4 text-center">
             No approved providers match this filter.
           </p>
         )}
@@ -362,13 +365,13 @@ export default function CustomerDashboard({ profile, onBackHome, onLogout }) {
         className="space-y-3.5 pt-3 border-t border-[#002F45]/10"
       >
         <div>
-          <label className="block text-xs font-extrabold uppercase tracking-wide text-[#002F45] mb-1.5">
+          <label className="block text-xs font-extrabold uppercase tracking-[0.08em] text-[#002F45] mb-1.5">
             Preferred Time Slot
           </label>
           <select
             value={slot}
             onChange={(e) => setSlot(e.target.value)}
-            className="w-full px-3.5 py-2.5 rounded-xl border border-[#002F45]/20 text-sm font-medium bg-white text-[#002F45] outline-none focus:border-[#002F45]"
+            className="w-full px-3.5 py-2.5 rounded-xl border border-[#002F45]/20 text-sm font-semibold bg-white text-[#002F45] outline-none focus:border-[#002F45]"
           >
             <option>Today, 2:00 PM - 4:00 PM</option>
             <option>Today, 5:00 PM - 7:00 PM</option>
@@ -378,7 +381,7 @@ export default function CustomerDashboard({ profile, onBackHome, onLogout }) {
         </div>
 
         <div>
-          <label className="block text-xs font-extrabold uppercase tracking-wide text-[#002F45] mb-1.5">
+          <label className="block text-xs font-extrabold uppercase tracking-[0.08em] text-[#002F45] mb-1.5">
             Issue Details (Optional)
           </label>
           <input
@@ -393,7 +396,7 @@ export default function CustomerDashboard({ profile, onBackHome, onLogout }) {
         <button
           type="submit"
           disabled={submitting || !selectedProviderId}
-          className="w-full bg-[#E3A750] hover:bg-[#d6983f] disabled:bg-[#E3A750] disabled:opacity-75 text-[#002F45] font-extrabold text-sm py-3.5 rounded-full shadow-sm transition cursor-pointer disabled:cursor-not-allowed"
+          className="w-full bg-[#E3A750] hover:bg-[#d6983f] disabled:bg-[#E3A750] disabled:opacity-75 text-[#002F45] font-extrabold text-sm sm:text-[15px] tracking-[0.03em] py-3.5 rounded-full shadow-sm transition cursor-pointer disabled:cursor-not-allowed"
         >
           {submitting ? "Creating Booking..." : "Confirm Booking"}
         </button>
@@ -404,10 +407,10 @@ export default function CustomerDashboard({ profile, onBackHome, onLogout }) {
   const renderBookingsListSection = () => (
     <section className="bg-white rounded-3xl p-6 border border-[#002F45]/10 space-y-4">
       <div>
-        <h2 className="text-xl font-extrabold text-[#002F45]">
+        <h2 className="text-[20px] sm:text-[22px] font-extrabold text-[#002F45]">
           My Bookings ({bookings.length})
         </h2>
-        <p className="text-xs text-[#002F45]/65 mt-0.5">
+        <p className="text-xs sm:text-[13px] text-[#002F45]/70 mt-0.5">
           Real-time status updates for your service requests
         </p>
       </div>
@@ -419,7 +422,7 @@ export default function CustomerDashboard({ profile, onBackHome, onLogout }) {
             className="p-4 rounded-2xl border border-[#002F45]/12 bg-[#F8FAFC] space-y-2"
           >
             <div className="flex items-center justify-between gap-2">
-              <span className="text-xs font-extrabold tracking-wide text-[#002F45] bg-[#BCD4CC]/60 px-2.5 py-0.5 rounded-md">
+              <span className="text-xs font-extrabold tracking-[0.05em] text-[#002F45] bg-[#BCD4CC]/60 px-2.5 py-0.5 rounded-md">
                 {b.tracking_number}
               </span>
               <span
@@ -431,14 +434,14 @@ export default function CustomerDashboard({ profile, onBackHome, onLogout }) {
               </span>
             </div>
 
-            <p className="text-sm font-extrabold text-[#002F45]">
+            <p className="text-[15px] font-extrabold text-[#002F45]">
               {b.service_category}
             </p>
-            <p className="text-xs text-[#002F45]/75">
+            <p className="text-xs sm:text-[13px] text-[#002F45]/75">
               Area: {b.area} • Slot: {b.scheduled_slot}
             </p>
             {b.provider_profiles?.profiles?.full_name && (
-              <p className="text-xs text-[#002F45]/70">
+              <p className="text-xs sm:text-[13px] text-[#002F45]/75">
                 Provider:{" "}
                 <span className="font-bold">
                   {b.provider_profiles.profiles.full_name}
@@ -460,7 +463,7 @@ export default function CustomerDashboard({ profile, onBackHome, onLogout }) {
           </div>
         ))}
         {bookings.length === 0 && (
-          <p className="text-sm text-[#002F45]/60 py-4 text-center">
+          <p className="text-sm text-[#002F45]/65 py-4 text-center">
             No bookings yet.
           </p>
         )}
@@ -468,7 +471,7 @@ export default function CustomerDashboard({ profile, onBackHome, onLogout }) {
     </section>
   );
 
-const renderProfileSection = () => (
+  const renderProfileSection = () => (
     <section className="w-full min-h-[100vh] bg-white rounded-3xl border border-[#002F45]/10 overflow-hidden shadow-2xs flex flex-col justify-between">
       <div>
         {/* Top WhatsApp-style Profile Banner */}
@@ -479,17 +482,17 @@ const renderProfileSection = () => (
           <h2 className="text-xl sm:text-2xl font-extrabold mt-4">
             {profile?.full_name || "Customer"}
           </h2>
-          <span className="mt-2 inline-block bg-[#BCD4CC] text-[#002F45] text-[11px] font-extrabold uppercase tracking-wider px-3 py-0.5 rounded-full">
+          <span className="mt-2 inline-block bg-[#BCD4CC] text-[#002F45] text-xs font-extrabold uppercase tracking-[0.08em] px-3.5 py-1 rounded-full">
             Verified Customer
           </span>
         </div>
 
         {/* About / Status Strip */}
         <div className="px-6 py-5 bg-[#F8FAFC] border-b border-[#002F45]/10">
-          <p className="text-[11px] font-bold uppercase tracking-wider text-[#002F45]/55">
+          <p className="text-xs font-bold uppercase tracking-[0.1em] text-[#002F45]/60">
             About
           </p>
-          <p className="text-sm font-semibold text-[#002F45] mt-1">
+          <p className="text-sm sm:text-[15px] font-semibold text-[#002F45] mt-1">
             Booking trusted home &amp; repair services on Sahulat
           </p>
         </div>
@@ -497,7 +500,7 @@ const renderProfileSection = () => (
         {/* Info Rows */}
         <div className="divide-y divide-[#002F45]/10 px-6">
           <div className="py-4 flex items-center justify-between gap-4 text-sm">
-            <span className="text-xs font-bold uppercase text-[#002F45]/60">
+            <span className="text-xs font-bold uppercase tracking-[0.06em] text-[#002F45]/65">
               Email
             </span>
             <span className="font-bold text-[#002F45] truncate">
@@ -506,7 +509,7 @@ const renderProfileSection = () => (
           </div>
 
           <div className="py-4 flex items-center justify-between gap-4 text-sm">
-            <span className="text-xs font-bold uppercase text-[#002F45]/60">
+            <span className="text-xs font-bold uppercase tracking-[0.06em] text-[#002F45]/65">
               Phone
             </span>
             <span className="font-bold text-[#002F45]">
@@ -515,7 +518,7 @@ const renderProfileSection = () => (
           </div>
 
           <div className="py-4 flex items-center justify-between gap-4 text-sm">
-            <span className="text-xs font-bold uppercase text-[#002F45]/60">
+            <span className="text-xs font-bold uppercase tracking-[0.06em] text-[#002F45]/65">
               City
             </span>
             <span className="font-bold text-[#002F45]">
@@ -524,7 +527,7 @@ const renderProfileSection = () => (
           </div>
 
           <div className="py-4 flex items-center justify-between gap-4 text-sm">
-            <span className="text-xs font-bold uppercase text-[#002F45]/60">
+            <span className="text-xs font-bold uppercase tracking-[0.06em] text-[#002F45]/65">
               Total Bookings
             </span>
             <span className="font-extrabold text-[#002F45]">
@@ -535,7 +538,7 @@ const renderProfileSection = () => (
       </div>
 
       {/* Bottom Account Footer */}
-      <div className="px-6 py-4 bg-[#F8FAFC] border-t border-[#002F45]/10 flex items-center justify-between text-xs text-[#002F45]/70 font-semibold">
+      <div className="px-6 py-4 bg-[#F8FAFC] border-t border-[#002F45]/10 flex items-center justify-between text-xs sm:text-[13px] text-[#002F45]/75 font-semibold">
         <span>Sahulat Customer Account</span>
         <span>Active</span>
       </div>
@@ -543,7 +546,10 @@ const renderProfileSection = () => (
   );
 
   return (
-    <div className="min-h-screen bg-[#F1F5F9] text-[#002F45] flex">
+    <div
+      style={{ fontFamily: "'Montserrat', sans-serif" }}
+      className="min-h-screen bg-[#F1F5F9] text-[#002F45] flex"
+    >
       {/* Mobile Backdrop */}
       {sidebarOpen && (
         <div
@@ -566,11 +572,11 @@ const renderProfileSection = () => (
                 <span className="text-2xl font-extrabold tracking-tight">
                   Sahulat
                 </span>
-                <span className="bg-[#E3A750] text-[#002F45] text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded-full">
+                <span className="bg-[#E3A750] text-[#002F45] text-[11px] font-extrabold uppercase tracking-[0.1em] px-2.5 py-0.5 rounded-full">
                   Customer
                 </span>
               </div>
-              <p className="text-[11px] text-[#BCD4CC] font-semibold mt-1">
+              <p className="text-xs text-[#BCD4CC] font-semibold mt-1">
                 Home Services Portal
               </p>
             </div>
@@ -606,11 +612,11 @@ const renderProfileSection = () => (
                   }`}
                 >
                   <div>
-                    <p className="text-sm font-extrabold leading-tight">
+                    <p className="text-[14px] font-extrabold leading-tight">
                       {item.label}
                     </p>
                     <p
-                      className={`text-[11px] mt-0.5 ${
+                      className={`text-xs mt-0.5 ${
                         isActive
                           ? "text-[#002F45]/80 font-semibold"
                           : "text-white/60"
@@ -640,10 +646,10 @@ const renderProfileSection = () => (
         {/* Bottom Profile & Actions */}
         <div className="p-4 border-t border-white/10 space-y-2.5">
           <div className="px-3.5 py-2.5 rounded-2xl bg-white/10">
-            <p className="text-xs font-extrabold truncate">
+            <p className="text-[13px] font-extrabold truncate">
               {profile?.full_name || "Customer"}
             </p>
-            <p className="text-[11px] text-[#BCD4CC] truncate">
+            <p className="text-xs text-[#BCD4CC] truncate">
               {profile?.email || ""}
             </p>
           </div>
@@ -652,7 +658,7 @@ const renderProfileSection = () => (
             <button
               type="button"
               onClick={onBackHome}
-              className="w-full py-2.5 rounded-full bg-[#BCD4CC] hover:bg-[#a9c7bd] text-[#002F45] text-xs font-extrabold transition cursor-pointer"
+              className="w-full py-2.5 rounded-full bg-[#BCD4CC] hover:bg-[#a9c7bd] text-[#002F45] text-xs sm:text-[13px] font-extrabold tracking-[0.03em] transition cursor-pointer"
             >
               Back to Home
             </button>
@@ -661,7 +667,7 @@ const renderProfileSection = () => (
           <button
             type="button"
             onClick={onLogout}
-            className="w-full py-2.5 rounded-full bg-[#E3A750] hover:bg-[#d6983f] text-[#002F45] text-xs font-extrabold transition cursor-pointer"
+            className="w-full py-2.5 rounded-full bg-[#E3A750] hover:bg-[#d6983f] text-[#002F45] text-xs sm:text-[13px] font-extrabold tracking-[0.03em] transition cursor-pointer"
           >
             Logout
           </button>
@@ -683,16 +689,16 @@ const renderProfileSection = () => (
             </button>
 
             <div>
-              <h1 className="text-xl sm:text-2xl font-extrabold text-[#002F45]">
+              <h1 className="text-[20px] sm:text-[24px] font-extrabold tracking-[0.02em] uppercase text-[#002F45]">
                 {currentNav.label}
               </h1>
-              <p className="text-xs text-[#002F45]/70">
+              <p className="text-xs sm:text-[13px] text-[#002F45]/70">
                 Welcome back, {profile?.full_name || "Customer"}
               </p>
             </div>
           </div>
 
-          <span className="hidden sm:inline-block text-xs font-extrabold bg-[#BCD4CC]/50 text-[#002F45] px-3.5 py-1.5 rounded-full">
+          <span className="hidden sm:inline-block text-xs sm:text-[13px] font-extrabold bg-[#BCD4CC]/50 text-[#002F45] px-4 py-1.5 rounded-full">
             {profile?.city || "Karachi"}
           </span>
         </header>
@@ -705,13 +711,13 @@ const renderProfileSection = () => (
               onClick={() => selectTab("bookings")}
               className="bg-white rounded-3xl p-5 border border-[#002F45]/10 text-left hover:border-[#002F45]/30 transition cursor-pointer"
             >
-              <p className="text-xs font-bold uppercase tracking-wider text-[#002F45]/60">
+              <p className="text-xs font-bold uppercase tracking-[0.1em] text-[#002F45]/65">
                 Active Requests
               </p>
-              <p className="text-3xl font-extrabold text-[#002F45] mt-1">
+              <p className="text-3xl font-extrabold text-[#002F45] mt-1.5">
                 {activeBookingsCount}
               </p>
-              <p className="text-[11px] text-[#002F45]/65 mt-1">
+              <p className="text-xs text-[#002F45]/65 mt-1">
                 Pending or in progress
               </p>
             </button>
@@ -721,13 +727,13 @@ const renderProfileSection = () => (
               onClick={() => selectTab("bookings")}
               className="bg-white rounded-3xl p-5 border border-[#002F45]/10 text-left hover:border-[#002F45]/30 transition cursor-pointer"
             >
-              <p className="text-xs font-bold uppercase tracking-wider text-[#002F45]/60">
+              <p className="text-xs font-bold uppercase tracking-[0.1em] text-[#002F45]/65">
                 Completed Jobs
               </p>
-              <p className="text-3xl font-extrabold text-emerald-700 mt-1">
+              <p className="text-3xl font-extrabold text-emerald-700 mt-1.5">
                 {completedBookingsCount}
               </p>
-              <p className="text-[11px] text-[#002F45]/65 mt-1">
+              <p className="text-xs text-[#002F45]/65 mt-1">
                 Successfully finished services
               </p>
             </button>
@@ -737,13 +743,13 @@ const renderProfileSection = () => (
               onClick={() => selectTab("book")}
               className="bg-white rounded-3xl p-5 border border-[#002F45]/10 text-left hover:border-[#002F45]/30 transition cursor-pointer"
             >
-              <p className="text-xs font-bold uppercase tracking-wider text-[#002F45]/60">
+              <p className="text-xs font-bold uppercase tracking-[0.1em] text-[#002F45]/65">
                 Verified Providers
               </p>
-              <p className="text-3xl font-extrabold text-[#002F45] mt-1">
+              <p className="text-3xl font-extrabold text-[#002F45] mt-1.5">
                 {providers.length}
               </p>
-              <p className="text-[11px] text-[#002F45]/65 mt-1">
+              <p className="text-xs text-[#002F45]/65 mt-1">
                 Approved &amp; ready to book
               </p>
             </button>

@@ -250,15 +250,15 @@ export default function ProviderDashboard({ profile, onBackHome, onLogout }) {
       <div className="space-y-5">
         <div className="flex items-center justify-between gap-2 flex-wrap">
           <div>
-            <h2 className="text-xl font-extrabold text-[#002F45]">
+            <h2 className="text-[20px] sm:text-[22px] font-extrabold text-[#002F45]">
               Service Profile Setup
             </h2>
-            <p className="text-xs text-[#002F45]/65 mt-0.5">
+            <p className="text-xs sm:text-[13px] text-[#002F45]/70 mt-0.5">
               Configure your service category, areas, and price range
             </p>
           </div>
           <span
-            className={`text-xs font-extrabold uppercase px-3 py-1 rounded-full ${
+            className={`text-xs font-extrabold uppercase tracking-[0.06em] px-3 py-1 rounded-full ${
               APPROVAL_BADGE[approvalKey] || "bg-slate-100 text-slate-800"
             }`}
           >
@@ -267,26 +267,26 @@ export default function ProviderDashboard({ profile, onBackHome, onLogout }) {
         </div>
 
         {approvalKey === "pending" && (
-          <p className="text-xs font-semibold text-amber-800 bg-amber-50 border border-amber-200 p-3 rounded-xl">
+          <p className="text-xs sm:text-[13px] font-semibold text-amber-800 bg-amber-50 border border-amber-200 p-3.5 rounded-xl">
             Your profile is pending admin approval before appearing to customers.
           </p>
         )}
 
         {approvalKey === "rejected" && (
-          <p className="text-xs font-semibold text-red-700 bg-red-50 border border-red-200 p-3 rounded-xl">
+          <p className="text-xs sm:text-[13px] font-semibold text-red-700 bg-red-50 border border-red-200 p-3.5 rounded-xl">
             Your application was rejected. Update details and contact admin for review.
           </p>
         )}
 
         <form onSubmit={handleSaveProfile} className="space-y-4">
           <div>
-            <label className="block text-xs font-bold mb-1 text-[#002F45]">
+            <label className="block text-xs sm:text-[13px] font-bold mb-1 text-[#002F45]">
               Service Category
             </label>
             <select
               value={serviceCategory}
               onChange={(e) => setServiceCategory(e.target.value)}
-              className="w-full px-3.5 py-2.5 rounded-xl border border-[#002F45]/20 text-sm bg-white text-[#002F45] outline-none focus:border-[#002F45]"
+              className="w-full px-3.5 py-2.5 rounded-xl border border-[#002F45]/20 text-sm sm:text-[15px] font-semibold bg-white text-[#002F45] outline-none focus:border-[#002F45]"
             >
               <option value="Plumbing Services">Plumbing Services</option>
               <option value="Electrical & Fixture Care">
@@ -302,7 +302,7 @@ export default function ProviderDashboard({ profile, onBackHome, onLogout }) {
           </div>
 
           <div>
-            <label className="block text-xs font-bold mb-1 text-[#002F45]">
+            <label className="block text-xs sm:text-[13px] font-bold mb-1 text-[#002F45]">
               Service Areas (comma separated)
             </label>
             <input
@@ -310,12 +310,12 @@ export default function ProviderDashboard({ profile, onBackHome, onLogout }) {
               value={areasInput}
               onChange={(e) => setAreasInput(e.target.value)}
               placeholder="DHA, Clifton, Gulshan"
-              className="w-full px-3.5 py-2.5 rounded-xl border border-[#002F45]/20 text-sm text-[#002F45] outline-none focus:border-[#002F45]"
+              className="w-full px-3.5 py-2.5 rounded-xl border border-[#002F45]/20 text-sm sm:text-[15px] text-[#002F45] outline-none focus:border-[#002F45]"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-bold mb-1 text-[#002F45]">
+            <label className="block text-xs sm:text-[13px] font-bold mb-1 text-[#002F45]">
               Price Range
             </label>
             <input
@@ -323,12 +323,12 @@ export default function ProviderDashboard({ profile, onBackHome, onLogout }) {
               value={priceRange}
               onChange={(e) => setPriceRange(e.target.value)}
               placeholder="PKR 1,500 - 4,000"
-              className="w-full px-3.5 py-2.5 rounded-xl border border-[#002F45]/20 text-sm text-[#002F45] outline-none focus:border-[#002F45]"
+              className="w-full px-3.5 py-2.5 rounded-xl border border-[#002F45]/20 text-sm sm:text-[15px] text-[#002F45] outline-none focus:border-[#002F45]"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-bold mb-1 text-[#002F45]">
+            <label className="block text-xs sm:text-[13px] font-bold mb-1 text-[#002F45]">
               Experience (Years)
             </label>
             <input
@@ -336,14 +336,14 @@ export default function ProviderDashboard({ profile, onBackHome, onLogout }) {
               min="0"
               value={experienceYears}
               onChange={(e) => setExperienceYears(e.target.value)}
-              className="w-full px-3.5 py-2.5 rounded-xl border border-[#002F45]/20 text-sm text-[#002F45] outline-none focus:border-[#002F45]"
+              className="w-full px-3.5 py-2.5 rounded-xl border border-[#002F45]/20 text-sm sm:text-[15px] text-[#002F45] outline-none focus:border-[#002F45]"
             />
           </div>
 
           <button
             type="submit"
             disabled={saving}
-            className="w-full bg-[#E3A750] hover:bg-[#d6983f] disabled:bg-[#E3A750] disabled:opacity-75 text-[#002F45] font-extrabold text-sm py-3 rounded-full shadow-sm transition cursor-pointer"
+            className="w-full bg-[#E3A750] hover:bg-[#d6983f] disabled:bg-[#E3A750] disabled:opacity-75 text-[#002F45] font-extrabold text-sm sm:text-[15px] tracking-[0.03em] py-3.5 rounded-full shadow-sm transition cursor-pointer"
           >
             {saving
               ? "Saving..."
@@ -354,7 +354,7 @@ export default function ProviderDashboard({ profile, onBackHome, onLogout }) {
         </form>
       </div>
 
-      <div className="pt-6 mt-6 border-t border-[#002F45]/10 flex items-center justify-between text-xs text-[#002F45]/70 font-semibold">
+      <div className="pt-6 mt-6 border-t border-[#002F45]/10 flex items-center justify-between text-xs sm:text-[13px] text-[#002F45]/75 font-semibold">
         <span>Sahulat Provider Service Settings</span>
         <span className="uppercase">{approvalKey}</span>
       </div>
@@ -364,10 +364,10 @@ export default function ProviderDashboard({ profile, onBackHome, onLogout }) {
   const renderJobsTableSection = () => (
     <section className="bg-white rounded-3xl p-6 border border-[#002F45]/10 space-y-4">
       <div>
-        <h2 className="text-xl font-extrabold text-[#002F45]">
+        <h2 className="text-[20px] sm:text-[22px] font-extrabold text-[#002F45]">
           My Jobs ({jobs.length})
         </h2>
-        <p className="text-xs text-[#002F45]/65 mt-0.5">
+        <p className="text-xs sm:text-[13px] text-[#002F45]/70 mt-0.5">
           Customer bookings and live status controls
         </p>
       </div>
@@ -375,7 +375,7 @@ export default function ProviderDashboard({ profile, onBackHome, onLogout }) {
       <div className="overflow-x-auto">
         <table className="w-full text-left text-sm">
           <thead>
-            <tr className="border-b border-[#002F45]/15 text-xs uppercase text-[#002F45]/70">
+            <tr className="border-b border-[#002F45]/15 text-xs uppercase tracking-[0.06em] text-[#002F45]/75">
               <th className="py-3 pr-4">Tracking ID</th>
               <th className="py-3 pr-4">Customer</th>
               <th className="py-3 pr-4">Service</th>
@@ -410,7 +410,7 @@ export default function ProviderDashboard({ profile, onBackHome, onLogout }) {
                     </p>
                   )}
                 </td>
-                <td className="py-3.5 pr-4 text-xs text-[#002F45]/80">
+                <td className="py-3.5 pr-4 text-xs sm:text-[13px] text-[#002F45]/80">
                   <p className="font-semibold">{job.area}</p>
                   <p>{job.scheduled_slot}</p>
                 </td>
@@ -446,7 +446,7 @@ export default function ProviderDashboard({ profile, onBackHome, onLogout }) {
               <tr>
                 <td
                   colSpan="6"
-                  className="py-6 text-center text-sm text-[#002F45]/60"
+                  className="py-6 text-center text-sm text-[#002F45]/65"
                 >
                   No customer bookings assigned yet.
                 </td>
@@ -469,7 +469,7 @@ export default function ProviderDashboard({ profile, onBackHome, onLogout }) {
             {profile?.full_name || "Provider"}
           </h2>
           <span
-            className={`mt-2 inline-block text-[11px] font-extrabold uppercase tracking-wider px-3 py-0.5 rounded-full ${
+            className={`mt-2 inline-block text-xs font-extrabold uppercase tracking-[0.08em] px-3.5 py-1 rounded-full ${
               APPROVAL_BADGE[approvalKey] || "bg-[#BCD4CC] text-[#002F45]"
             }`}
           >
@@ -478,10 +478,10 @@ export default function ProviderDashboard({ profile, onBackHome, onLogout }) {
         </div>
 
         <div className="px-6 py-5 bg-[#F8FAFC] border-b border-[#002F45]/10">
-          <p className="text-[11px] font-bold uppercase tracking-wider text-[#002F45]/55">
+          <p className="text-xs font-bold uppercase tracking-[0.1em] text-[#002F45]/60">
             Service Summary
           </p>
-          <p className="text-sm font-semibold text-[#002F45] mt-1">
+          <p className="text-sm sm:text-[15px] font-semibold text-[#002F45] mt-1">
             {providerProfile
               ? `${providerProfile.service_category} (${providerProfile.price_range})`
               : "Complete your service profile to submit for admin approval"}
@@ -490,7 +490,7 @@ export default function ProviderDashboard({ profile, onBackHome, onLogout }) {
 
         <div className="divide-y divide-[#002F45]/10 px-6">
           <div className="py-4 flex items-center justify-between gap-4 text-sm">
-            <span className="text-xs font-bold uppercase text-[#002F45]/60">
+            <span className="text-xs font-bold uppercase tracking-[0.06em] text-[#002F45]/65">
               Email
             </span>
             <span className="font-bold text-[#002F45] truncate">
@@ -499,7 +499,7 @@ export default function ProviderDashboard({ profile, onBackHome, onLogout }) {
           </div>
 
           <div className="py-4 flex items-center justify-between gap-4 text-sm">
-            <span className="text-xs font-bold uppercase text-[#002F45]/60">
+            <span className="text-xs font-bold uppercase tracking-[0.06em] text-[#002F45]/65">
               Phone
             </span>
             <span className="font-bold text-[#002F45]">
@@ -508,7 +508,7 @@ export default function ProviderDashboard({ profile, onBackHome, onLogout }) {
           </div>
 
           <div className="py-4 flex items-center justify-between gap-4 text-sm">
-            <span className="text-xs font-bold uppercase text-[#002F45]/60">
+            <span className="text-xs font-bold uppercase tracking-[0.06em] text-[#002F45]/65">
               Service Areas
             </span>
             <span className="font-bold text-[#002F45]">
@@ -517,7 +517,7 @@ export default function ProviderDashboard({ profile, onBackHome, onLogout }) {
           </div>
 
           <div className="py-4 flex items-center justify-between gap-4 text-sm">
-            <span className="text-xs font-bold uppercase text-[#002F45]/60">
+            <span className="text-xs font-bold uppercase tracking-[0.06em] text-[#002F45]/65">
               Total Jobs
             </span>
             <span className="font-extrabold text-[#002F45]">{jobs.length}</span>
@@ -525,7 +525,7 @@ export default function ProviderDashboard({ profile, onBackHome, onLogout }) {
         </div>
       </div>
 
-      <div className="px-6 py-4 bg-[#F8FAFC] border-t border-[#002F45]/10 flex items-center justify-between text-xs text-[#002F45]/70 font-semibold">
+      <div className="px-6 py-4 bg-[#F8FAFC] border-t border-[#002F45]/10 flex items-center justify-between text-xs sm:text-[13px] text-[#002F45]/75 font-semibold">
         <span>Sahulat Provider Account</span>
         <span className="uppercase">{approvalKey}</span>
       </div>
@@ -533,7 +533,10 @@ export default function ProviderDashboard({ profile, onBackHome, onLogout }) {
   );
 
   return (
-    <div className="min-h-screen bg-[#F1F5F9] text-[#002F45] flex">
+    <div
+      style={{ fontFamily: "'Montserrat', sans-serif" }}
+      className="min-h-screen bg-[#F1F5F9] text-[#002F45] flex"
+    >
       {/* Mobile Backdrop */}
       {sidebarOpen && (
         <div
@@ -556,11 +559,11 @@ export default function ProviderDashboard({ profile, onBackHome, onLogout }) {
                 <span className="text-2xl font-extrabold tracking-tight">
                   Sahulat
                 </span>
-                <span className="bg-[#E3A750] text-[#002F45] text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded-full">
+                <span className="bg-[#E3A750] text-[#002F45] text-[11px] font-extrabold uppercase tracking-[0.1em] px-2.5 py-0.5 rounded-full">
                   Provider
                 </span>
               </div>
-              <p className="text-[11px] text-[#BCD4CC] font-semibold mt-1">
+              <p className="text-xs text-[#BCD4CC] font-semibold mt-1">
                 Service Partner Portal
               </p>
             </div>
@@ -596,11 +599,11 @@ export default function ProviderDashboard({ profile, onBackHome, onLogout }) {
                   }`}
                 >
                   <div>
-                    <p className="text-sm font-extrabold leading-tight">
+                    <p className="text-[14px] font-extrabold leading-tight">
                       {item.label}
                     </p>
                     <p
-                      className={`text-[11px] mt-0.5 ${
+                      className={`text-xs mt-0.5 ${
                         isActive
                           ? "text-[#002F45]/80 font-semibold"
                           : "text-white/60"
@@ -630,10 +633,10 @@ export default function ProviderDashboard({ profile, onBackHome, onLogout }) {
         {/* Bottom Provider Info & Actions */}
         <div className="p-4 border-t border-white/10 space-y-2.5">
           <div className="px-3.5 py-2.5 rounded-2xl bg-white/10">
-            <p className="text-xs font-extrabold truncate">
+            <p className="text-[13px] font-extrabold truncate">
               {profile?.full_name || "Provider"}
             </p>
-            <p className="text-[11px] text-[#BCD4CC] truncate">
+            <p className="text-xs text-[#BCD4CC] truncate">
               {profile?.email || ""}
             </p>
           </div>
@@ -642,7 +645,7 @@ export default function ProviderDashboard({ profile, onBackHome, onLogout }) {
             <button
               type="button"
               onClick={onBackHome}
-              className="w-full py-2.5 rounded-full bg-[#BCD4CC] hover:bg-[#a9c7bd] text-[#002F45] text-xs font-extrabold transition cursor-pointer"
+              className="w-full py-2.5 rounded-full bg-[#BCD4CC] hover:bg-[#a9c7bd] text-[#002F45] text-xs sm:text-[13px] font-extrabold tracking-[0.03em] transition cursor-pointer"
             >
               Back to Home
             </button>
@@ -651,7 +654,7 @@ export default function ProviderDashboard({ profile, onBackHome, onLogout }) {
           <button
             type="button"
             onClick={onLogout}
-            className="w-full py-2.5 rounded-full bg-[#E3A750] hover:bg-[#d6983f] text-[#002F45] text-xs font-extrabold transition cursor-pointer"
+            className="w-full py-2.5 rounded-full bg-[#E3A750] hover:bg-[#d6983f] text-[#002F45] text-xs sm:text-[13px] font-extrabold tracking-[0.03em] transition cursor-pointer"
           >
             Logout
           </button>
@@ -673,17 +676,17 @@ export default function ProviderDashboard({ profile, onBackHome, onLogout }) {
             </button>
 
             <div>
-              <h1 className="text-xl sm:text-2xl font-extrabold text-[#002F45]">
+              <h1 className="text-[20px] sm:text-[24px] font-extrabold tracking-[0.02em] uppercase text-[#002F45]">
                 {currentNav.label}
               </h1>
-              <p className="text-xs text-[#002F45]/70">
+              <p className="text-xs sm:text-[13px] text-[#002F45]/70">
                 Welcome, {profile?.full_name || "Provider"}
               </p>
             </div>
           </div>
 
           <span
-            className={`text-xs font-extrabold uppercase px-3 py-1 rounded-full ${
+            className={`text-xs font-extrabold uppercase tracking-[0.06em] px-3.5 py-1 rounded-full ${
               APPROVAL_BADGE[approvalKey] || "bg-slate-100 text-slate-800"
             }`}
           >
@@ -699,13 +702,13 @@ export default function ProviderDashboard({ profile, onBackHome, onLogout }) {
               onClick={() => selectTab("jobs")}
               className="bg-white rounded-3xl p-5 border border-[#002F45]/10 text-left hover:border-[#002F45]/30 transition cursor-pointer"
             >
-              <p className="text-xs font-bold uppercase tracking-wider text-[#002F45]/60">
+              <p className="text-xs font-bold uppercase tracking-[0.1em] text-[#002F45]/65">
                 Pending Requests
               </p>
-              <p className="text-3xl font-extrabold text-amber-600 mt-1">
+              <p className="text-3xl font-extrabold text-amber-600 mt-1.5">
                 {pendingJobsCount}
               </p>
-              <p className="text-[11px] text-[#002F45]/65 mt-1">
+              <p className="text-xs text-[#002F45]/65 mt-1">
                 Awaiting status update
               </p>
             </button>
@@ -715,13 +718,13 @@ export default function ProviderDashboard({ profile, onBackHome, onLogout }) {
               onClick={() => selectTab("jobs")}
               className="bg-white rounded-3xl p-5 border border-[#002F45]/10 text-left hover:border-[#002F45]/30 transition cursor-pointer"
             >
-              <p className="text-xs font-bold uppercase tracking-wider text-[#002F45]/60">
+              <p className="text-xs font-bold uppercase tracking-[0.1em] text-[#002F45]/65">
                 Active Jobs
               </p>
-              <p className="text-3xl font-extrabold text-[#002F45] mt-1">
+              <p className="text-3xl font-extrabold text-[#002F45] mt-1.5">
                 {activeJobsCount}
               </p>
-              <p className="text-[11px] text-[#002F45]/65 mt-1">
+              <p className="text-xs text-[#002F45]/65 mt-1">
                 Accepted or in progress
               </p>
             </button>
@@ -731,13 +734,13 @@ export default function ProviderDashboard({ profile, onBackHome, onLogout }) {
               onClick={() => selectTab("jobs")}
               className="bg-white rounded-3xl p-5 border border-[#002F45]/10 text-left hover:border-[#002F45]/30 transition cursor-pointer"
             >
-              <p className="text-xs font-bold uppercase tracking-wider text-[#002F45]/60">
+              <p className="text-xs font-bold uppercase tracking-[0.1em] text-[#002F45]/65">
                 Completed Jobs
               </p>
-              <p className="text-3xl font-extrabold text-emerald-700 mt-1">
+              <p className="text-3xl font-extrabold text-emerald-700 mt-1.5">
                 {completedJobsCount}
               </p>
-              <p className="text-[11px] text-[#002F45]/65 mt-1">
+              <p className="text-xs text-[#002F45]/65 mt-1">
                 Finished bookings
               </p>
             </button>
